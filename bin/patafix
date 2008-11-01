@@ -42,6 +42,10 @@ Print debug information.
 
 Print what would be done, but do not act.
 
+=item C<--help|-h|-?>
+
+Print the full manpage.
+
 =back
 
 By default, no process is killed; the following options allow one to
@@ -229,7 +233,7 @@ sub umountPamMountVolumes ($$) {
 ### Get command line args into usable variables
 
 GetOptions (
-	    "help|h|?"           => sub { pod2usage(0) },
+	    "help|h|?"           => sub { pod2usage(-exitval => 0, -verbose =>2) },
 	    "pam-mount-conf|c=s" => \$pam_mount_config,
 	    "user=s"             => \@users,
 	    "kill-agents"        => \$kill{'agents'},
