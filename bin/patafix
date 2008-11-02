@@ -205,7 +205,7 @@ sub umountVolumes (@) {
     map {
 	debug "  - umounting " . $_;
 	unless ($DRY_RUN) {
-	    system("umount", $_) or warning "Could not umount ";
+	    system("umount", $_) or warning "Could not umount $_";
 	}
     } @volumes;
 }
