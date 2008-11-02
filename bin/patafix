@@ -203,6 +203,8 @@ sub umountVolumes (@) {
     my @volumes = @_;
     debug "Umounting " . @volumes . " volumes:";
     map { debug "  - umounting " . $_;
+	  # FIXME: either redirect STDERR to /dev/null, or filter out
+	  # "not mounted" lines from umount output
 	  system("umount", $_) unless ($DRY_RUN);
       } @volumes;
 }
