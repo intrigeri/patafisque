@@ -260,7 +260,7 @@ if ((grep { defined $kill{$_} } keys %kill) gt 1) {
 
 ### Let's go!
 
-debug "Test mode enabled, no action will be really performed." if ($DRY_RUN);
+warning "Test mode enabled, no action will be really performed." if ($DRY_RUN);
 
 my $manager = getCkManager();
 
