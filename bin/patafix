@@ -202,12 +202,9 @@ sub getPamMountVolumes ($$) {
 sub umountVolumes (@) {
     my @volumes = @_;
     debug "Umounting " . @volumes . " volumes:";
-    map {
-	debug "  - umounting " . $_;
-	unless ($DRY_RUN) {
-	    system("umount", $_) or warning "Could not umount $_";
-	}
-    } @volumes;
+    map { debug "  - umounting " . $_;
+	  system("umount", $_) unless ($DRY_RUN);
+      } @volumes;
 }
 
 # umount volumes managed by pam_mount for user $user, in the reverse
