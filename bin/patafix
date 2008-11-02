@@ -176,13 +176,6 @@ sub killProc (&) {
 sub killUserProc ($&) {
     my $uid = shift || return;
     my $filter = shift || return;
-    my $filterfunc;
-    if (UNIVERSAL::isa($filter, 'CODE')) {
-	$filterfunc = $filter;
-    }
-    else {
-	$filterfunc = q{sub { $filter}};
-    }
     return killProc { return (($_->uid eq $uid) and $filter->($_)) };
 }
 
