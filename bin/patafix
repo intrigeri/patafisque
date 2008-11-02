@@ -4,11 +4,11 @@
 
 =head1 NAME
 
-patafix
+patafisque
 
 =head1 DESCRIPTION
 
-If a target user has no running session, patafix umounts the volumes
+If a target user has no running session, patafisque umounts the volumes
 managed by pam_mount for her, after having optionally killed part or
 all of the remaining processes she owns.
 
@@ -18,9 +18,9 @@ the system.
 
 =head1 SYNOPSIS
 
-patafix -?|-h|--help
+patafisque -?|-h|--help
 
-patafix [options] --user USER1,...
+patafisque [options] --user USER1,...
 
 =head1 OPTIONS
 
@@ -70,7 +70,7 @@ return a true value if, and only if, the process must be killed.
 
 Example:
 
-patafix -u john --kill-filter 'return ($_->cmndline =~ "^/usr/lib/bonobo-activation/bonobo-activation-server")'
+patafisque -u john --kill-filter 'return ($_->cmndline =~ "^/usr/lib/bonobo-activation/bonobo-activation-server")'
 
 =back
 
