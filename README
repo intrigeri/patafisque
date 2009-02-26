@@ -1,1 +1,9 @@
-apt-get install consolekit libproc-processtable-perl libxml-simple-perl
+Install dependencies:
+
+# apt-get install consolekit libproc-processtable-perl libxml-simple-perl
+
+Build the manpage:
+$ make
+
+Then install bin/patafisque and share/man/man1/patafisque.1 where they
+belong on your system, and read patafisque(1).
