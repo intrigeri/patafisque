@@ -111,7 +111,7 @@ Licensed under the GNU GPL version 3 or higher.
 # | Defaults
 # `----
 
-our $DEBUG = 0;
+our $DEBUG   = 0;
 our $DRY_RUN = 0;
 my @users;
 my $pam_mount_config = "/etc/security/pam_mount.conf.xml";
@@ -146,78 +146,85 @@ sub warning {
 # return a D-Bus object for org.freedesktop.ConsoleKit.Manager
 sub getCkManager {
     my $bus = Net::DBus->system;
-    my $ck = $bus->get_service("org.freedesktop.ConsoleKit");
-    return $ck->get_object("/org/freedesktop/ConsoleKit/Manager",
-			   "org.freedesktop.ConsoleKit.Manager");
+    my $ck  = $bus->get_service("org.freedesktop.ConsoleKit");
+    return $ck->get_object(
+        "/org/freedesktop/ConsoleKit/Manager",
+        "org.freedesktop.ConsoleKit.Manager"
+    );
 }
 
 # return the number of currently open sessions for user $uid
 sub hasSession {
-    my $uid = shift || return;
+    my $uid     = shift || return;
     my $manager = shift || return;
-    return scalar @{$manager->GetSessionsForUnixUser($uid)};
+    return scalar @{ $manager->GetSessionsForUnixUser($uid) };
 }
 
 # kill all running process for which the filter function returns
 # a true value
 sub killProc (&) {
     my $filter = shift;
-    my $t = new Proc::ProcessTable;
+    my $t      = new Proc::ProcessTable;
     map {
-	my $pid = $_->pid;
-	debug "Killing " . $pid;
-	unless ($DRY_RUN) {
-	    $_->kill(15) or warning "Could not send signal 15 to process $pid";
-	}
-    } grep { $filter->($_) } @{$t->table};
+        my $pid = $_->pid;
+        debug "Killing " . $pid;
+        unless ($DRY_RUN) {
+            $_->kill(15)
+                or warning "Could not send signal 15 to process $pid";
+        }
+    } grep { $filter->($_) } @{ $t->table };
 }
 
 # kill all processes, running under the given UID, for which the
 # filter function returns a true value
 sub killUserProc {
-    my $uid = shift || return;
+    my $uid    = shift || return;
     my $filter = shift || return;
-    return killProc { return (($_->uid eq $uid) and $filter->($_)) };
+    return killProc { return ( ( $_->uid eq $uid ) and $filter->($_) ) };
 }
 
 # return a true value if, and only if, the process passed as argument
 # is either ssh-agent or gpg-agent
 sub isAgent {
     my $process = shift || return;
-    return ($process->cmndline =~ "^/usr/bin/gpg-agent"
-	    or $process->cmndline =~ "^/usr/bin/ssh-agent");
+    return (
+               $process->cmndline =~ "^/usr/bin/gpg-agent"
+            or $process->cmndline =~ "^/usr/bin/ssh-agent"
+    );
 }
 
 # return the list of pam_mount volumes configured for user $uid, in
 # the order they appear in pam_mount configuration
 sub getPamMountVolumes {
-    my $user = shift || return;
+    my $user             = shift || return;
     my $pam_mount_config = shift || return;
-    return unless (defined $user and length $user);
-    my $config = XMLin($pam_mount_config, ForceArray => 1, KeyAttr => []);
-    return map { $_->{'mountpoint'}
-	     } grep { $_->{'user'} eq $user } @{$config->{'volume'}};
+    return unless ( defined $user and length $user );
+    my $config = XMLin( $pam_mount_config, ForceArray => 1, KeyAttr => [] );
+    return map { $_->{'mountpoint'} }
+        grep { $_->{'user'} eq $user } @{ $config->{'volume'} };
 }
 
 # umount volumes in the order they are passed as argument
 sub umountVolumes {
     my @volumes = @_;
     debug "Umounting " . @volumes . " volumes:";
-    map { debug "  - umounting " . $_;
-	  unless ($DRY_RUN) {
-	      my $output = `umount $_ 2>&1 | grep -v '^umount: $_: not mounted\$'`;
-	      warning "umount failed with output: $output" if length $output;
-	  }
-      } @volumes;
+    map {
+        debug "  - umounting " . $_;
+        unless ($DRY_RUN) {
+            my $output
+                = `umount $_ 2>&1 | grep -v '^umount: $_: not mounted\$'`;
+            warning "umount failed with output: $output" if length $output;
+        }
+    } @volumes;
 }
 
 # umount volumes managed by pam_mount for user $user, in the reverse
 # order they appear in config
 sub umountPamMountVolumes {
-    my $user = shift || return;
+    my $user             = shift || return;
     my $pam_mount_config = shift || return;
-    my @volumes = getPamMountVolumes($user, $pam_mount_config);
-    umountVolumes(reverse @volumes);
+    my @volumes = getPamMountVolumes( $user, $pam_mount_config );
+    umountVolumes( reverse @volumes );
 }
 
 # ,---------------------------------------------------------------------
@@ -226,61 +233,74 @@ sub umountPamMountVolumes {
 
 ### Get command line args into usable variables
 
-GetOptions (
-	    "help|h|?"           => sub { pod2usage(-exitval => 0, -verbose =>2) },
-	    "pam-mount-conf|c=s" => \$pam_mount_config,
-	    "user=s"             => \@users,
-	    "kill-agents"        => \$kill{'agents'},
-	    "kill-filter=s"      => \$kill{'filter'},
-	    "kill-all"           => \$kill{'all'},
-	    "debug|d"            => \$DEBUG,
-	    "dry-run|test|t"     => \$DRY_RUN,
-	   )
-  || pod2usage(-exitval => 2,
-	       -verbose => 1);
+GetOptions(
+    "help|h|?" => sub { pod2usage( -exitval => 0, -verbose => 2 ) },
+    "pam-mount-conf|c=s" => \$pam_mount_config,
+    "user=s"             => \@users,
+    "kill-agents"        => \$kill{'agents'},
+    "kill-filter=s"      => \$kill{'filter'},
+    "kill-all"           => \$kill{'all'},
+    "debug|d"            => \$DEBUG,
+    "dry-run|test|t"     => \$DRY_RUN,
+    )
+    || pod2usage(
+    -exitval => 2,
+    -verbose => 1
+    );
 
 # allow "--user USER1,USER2" syntax
-@users = split(/,/,join(',',@users));
+@users = split( /,/, join( ',', @users ) );
 
 ### Arguments sanity checks
 
-pod2usage(-message => "No target user specified",
-	  -exitval => 3,
-	  -verbose => 1) unless (@users);
+pod2usage(
+    -message => "No target user specified",
+    -exitval => 3,
+    -verbose => 1
+) unless (@users);
 
-(-r $pam_mount_config)
-  or pod2usage(-message => "pam_mount configuration file ($pam_mount_config) does not exist or is not readable.",
-	       -exitval => 4,
-	       -verbose => 1);
+( -r $pam_mount_config )
+    or pod2usage(
+    -message =>
+        "pam_mount configuration file ($pam_mount_config) does not exist or is not readable.",
+    -exitval => 4,
+    -verbose => 1
+    );
 
-if ((grep { defined $kill{$_} } keys %kill) gt 1) {
-    pod2usage(-message => "Options to select process to kill are mutually exclusive.",
-	      -exitval => 5,
-	      -verbose => 1);
+if ( ( grep { defined $kill{$_} } keys %kill ) gt 1 ) {
+    pod2usage(
+        -message =>
+            "Options to select process to kill are mutually exclusive.",
+        -exitval => 5,
+        -verbose => 1
+    );
 }
 
 ### Let's go!
 
-warning "Test mode enabled, no action will be really performed." if ($DRY_RUN);
+warning "Test mode enabled, no action will be really performed."
+    if ($DRY_RUN);
 
 my $manager = getCkManager();
 
 foreach my $user (@users) {
     my $uid = getpwnam($user);
     debug "--- Processing user \"$user\" ($uid)";
-    if (hasSession($uid, $manager)) {
-	debug "According to ConsoleKit, user " . $uid . " is connected. Aborting.";
-	exit 0;
-    } else {
-	if (defined $kill{'agents'}) {
-	    killUserProc($uid, \&isAgent);
-	}
-	elsif (defined $kill{'all'}) {
-	    killUserProc($uid, sub {return 1});
-	}
-	elsif (defined $kill{'filter'}) {
-	    killUserProc($uid, sub { return eval $kill{'filter'} });
-	}
-	umountPamMountVolumes($user, $pam_mount_config);
+    if ( hasSession( $uid, $manager ) ) {
+        debug "According to ConsoleKit, user " . $uid
+            . " is connected. Aborting.";
+        exit 0;
+    }
+    else {
+        if ( defined $kill{'agents'} ) {
+            killUserProc( $uid, \&isAgent );
+        }
+        elsif ( defined $kill{'all'} ) {
+            killUserProc( $uid, sub { return 1 } );
+        }
+        elsif ( defined $kill{'filter'} ) {
+            killUserProc( $uid, sub { return eval $kill{'filter'} } );
+        }
+        umountPamMountVolumes( $user, $pam_mount_config );
     }
 }
