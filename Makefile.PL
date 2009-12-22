@@ -19,6 +19,11 @@ build_requires (
     'Test::More' => '0',
 );
 
+resources(
+    'license',    => 'http://www.gnu.org/licenses/gpl.html',
+    'repository', => 'git://gaffer.ptitcanardnoir.org/patafisque.git',
+);
+
 install_script glob('bin/*');
 
 auto_install;
