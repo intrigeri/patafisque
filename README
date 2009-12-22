@@ -1,9 +1,49 @@
-Install dependencies:
+App-Patafisque
 
-# apt-get install consolekit libproc-processtable-perl libxml-simple-perl
+INSTALLATION
 
-Build the manpage:
-$ make
+To install the dependencies on a Debian system, run the following command:
 
-Then install bin/patafisque and share/man/man1/patafisque.1 where they
-belong on your system, and read patafisque(1).
+	apt-get install consolekit libproc-processtable-perl libxml-simple-perl
+
+To install this program, run the following commands:
+
+	perl Makefile.PL
+	make
+	make test
+	make install
+
+
+SUPPORT AND DOCUMENTATION
+
+After installing, you can find documentation for this program in
+patafisque(1).
+
+    man patafisque
+
+Documentation for the underlying code can be found with the
+perldoc command.
+
+    perldoc App::Patafisque
+
+You can also look for information at:
+
+    RT, CPAN's request tracker
+        http://rt.cpan.org/NoAuth/Bugs.html?Dist=App-Patafisque
+
+    AnnoCPAN, Annotated CPAN documentation
+        http://annocpan.org/dist/App-Patafisque
+
+    CPAN Ratings
+        http://cpanratings.perl.org/d/App-Patafisque
+
+    Search CPAN
+        http://search.cpan.org/dist/App-Patafisque/
+
+
+LICENSE AND COPYRIGHT
+
+Copyright (C) 2008-2009 intrigeri
+
+This program is released under the following license:
+GNU GPL version 3 or higher.

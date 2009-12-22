@@ -1,0 +1,29 @@
+---
+abstract: ~
+author:
+  - 'intrigeri <intrigeri@boum.org>'
+build_requires:
+  ExtUtils::MakeMaker: 6.42
+  Module::Pluggable::Object: 0
+  Test::More: 0
+configure_requires:
+  ExtUtils::MakeMaker: 6.42
+distribution_type: module
+generated_by: 'Module::Install version 0.91'
+license: 'GPL v3 or higher'
+meta-spec:
+  url: http://module-build.sourceforge.net/META-spec-v1.4.html
+  version: 1.4
+name: App-Patafisque
+no_index:
+  directory:
+    - inc
+    - t
+requires:
+  File::Basename: 0
+  Getopt::Long: 0
+  Net::DBus: 0.33.6
+  Pod::Usage: 0
+  Proc::ProcessTable: 0.44
+  XML::Simple: 2.18
+version: 0.02
