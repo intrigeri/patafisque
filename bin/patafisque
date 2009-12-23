@@ -124,6 +124,7 @@ our $DRY_RUN = 0;
 my @users;
 my $pam_mount_config = "/etc/security/pam_mount.conf.xml";
 my %kill;
+my $FORCE = 0;
 
 # ,---------------------------------------------------------------------
 # | Includes
@@ -250,6 +251,7 @@ GetOptions(
     "kill-all"           => \$kill{'all'},
     "debug|d"            => \$DEBUG,
     "dry-run|test|t"     => \$DRY_RUN,
+    "force|f"            => \$FORCE,
     )
     || pod2usage(
     -exitval => 2,
@@ -294,7 +296,7 @@ my $manager = getCkManager();
 foreach my $user (@users) {
     my $uid = getpwnam($user);
     debug "--- Processing user \"$user\" ($uid)";
-    if ( hasSession( $uid, $manager ) ) {
+    if ( hasSession( $uid, $manager ) && !$FORCE ) {
         debug "According to ConsoleKit, user " . $uid
             . " is connected. Aborting.";
         exit 0;
