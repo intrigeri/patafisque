@@ -6,6 +6,7 @@ build_requires:
   ExtUtils::MakeMaker: 6.42
   Module::Pluggable::Object: 0
   Test::More: 0
+  Test::Perl::Critic: 1.01
 configure_requires:
   ExtUtils::MakeMaker: 6.42
 distribution_type: module

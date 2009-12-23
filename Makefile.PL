@@ -17,6 +17,7 @@ requires (
 build_requires (
     'Module::Pluggable::Object'	=> '0',
     'Test::More' => '0',
+    'Test::Perl::Critic' => '1.01',
 );
 
 resources(

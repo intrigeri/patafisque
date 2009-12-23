@@ -15,5 +15,7 @@ MANIFEST
 META.yml
 README
 t/00-load_all.t
+t/01-perl_critic.t
+t/perlcriticrc
 t/pod-coverage.t
 t/pod.t
