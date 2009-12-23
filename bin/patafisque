@@ -170,7 +170,7 @@ sub hasSession {
 
 # kill all running process for which the filter function returns
 # a true value
-sub killProc (&) {
+sub killProc {
     my $filter = shift;
     my $t      = new Proc::ProcessTable;
     map {
@@ -188,7 +188,7 @@ sub killProc (&) {
 sub killUserProc {
     my $uid    = shift || return;
     my $filter = shift || return;
-    return killProc { return ( ( $_->uid eq $uid ) and $filter->($_) ) };
+    return killProc( sub { return ( ( $_->uid eq $uid ) and $filter->($_) ) } );
 }
 
 # return a true value if, and only if, the process passed as argument
