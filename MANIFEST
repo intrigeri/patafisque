@@ -1,3 +1,4 @@
+.perltidyrc
 bin/patafisque
 Changes
 inc/Module/AutoInstall.pm
