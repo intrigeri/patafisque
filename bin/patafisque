@@ -149,7 +149,7 @@ sub debug {
 
 sub warning {
     my ($msg) = @_;
-    print basename($0) . ": " . $msg . "\n";
+    warn basename($0) . ": " . $msg . "\n";
 }
 
 # return a D-Bus object for org.freedesktop.ConsoleKit.Manager
