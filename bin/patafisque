@@ -47,15 +47,15 @@ Target users.
 
 =item C<--debug|-d>
 
-Print debug information.
+Display debug information.
 
 =item C<--dry-run|--test|-t>
 
-Print what would be done, but do not act.
+Display what would be done, but do not act.
 
 =item C<--help|-h|-?>
 
-Print the full manpage.
+Display the full manpage.
 
 =back
 
