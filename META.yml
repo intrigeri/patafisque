@@ -30,4 +30,4 @@ requires:
 resources:
   license: http://www.gnu.org/licenses/gpl.html
   repository: git://gaffer.ptitcanardnoir.org/patafisque.git
-version: 0.02
+version: 0.03

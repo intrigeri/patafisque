@@ -1,5 +1,19 @@
 Revision history for App-Patafisque
 
+0.03    2010-10-06 22:00:00
+  Code:
+    - Write warnings to stderr.
+    - Added --force option, to ignore the fact the user is logged-in.
+    - Style changes to satisfy most perlcritic requirements. Thanks PBP.
+  Documentation:
+    - Various enhancements.
+  Packaging:
+    - Upgraded bundled Module::Install to 0.94.
+    - Added automated Perl::Critic test in TEST_AUTHOR mode.
+    - Run perltidy with custom configuration file.
+    - Added version information in main script.
+    - Added licence and repository resources.
+
 0.02    2009-12-22 14:30
   Packaging:
     - Converted to Module::Install
