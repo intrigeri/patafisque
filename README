@@ -1,5 +1,15 @@
 App-Patafisque
 
+If a target user has no running session, patafisque umounts the
+volumes managed by pam_mount for her, after having optionally killed
+part or all of the remaining processes she owns.
+
+One typically runs this program as a cronjob to ensure encrypted
+`$HOME` directories are umounted once their owner has logged-out of
+the system.
+
+patafisque uses `ConsoleKit`.
+
 INSTALLATION
 
 To install the dependencies on a Debian system, run the following command:
